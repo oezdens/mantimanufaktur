@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Menu, X, Search, ShoppingBag, Minus, Plus, Trash2, ArrowRight } from 'lucide-react';
 import LogoImg from '../Bilder/Logo.png';
 import { useCart } from '../context/CartContext';
@@ -6,6 +6,18 @@ import { useCart } from '../context/CartContext';
 // Cart Drawer Component
 const CartDrawer: React.FC<{ isOpen: boolean; onClose: () => void; onCheckout?: () => void }> = ({ isOpen, onClose, onCheckout }) => {
   const { items, removeFromCart, updateQuantity, getTotalPrice, clearCart } = useCart();
+
+  // Prevent body scroll when drawer is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -197,6 +209,18 @@ const Navbar: React.FC<{ onCheckout?: () => void }> = ({ onCheckout }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { getTotalItems, isCartOpen, setIsCartOpen } = useCart();
   const totalItems = getTotalItems();
+
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
 
   return (
     <>

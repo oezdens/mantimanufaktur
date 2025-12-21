@@ -467,6 +467,14 @@ const menuItems: MenuItem[] = [
 
 // Info Modal Component
 const InfoModal: React.FC<{ item: MenuItem; onClose: () => void }> = ({ item, onClose }) => {
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
       {/* Backdrop with blur */}
@@ -624,6 +632,14 @@ const MantiCustomizeModal: React.FC<{
   const [extras, setExtras] = useState<Record<string, number>>({});
   const [notes, setNotes] = useState('');
   const [veganYoghurt, setVeganYoghurt] = useState(false);
+
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
 
   const updateExtra = (extraId: string, change: number) => {
     setExtras(prev => {

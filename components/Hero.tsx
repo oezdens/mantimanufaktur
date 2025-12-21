@@ -24,6 +24,14 @@ const HeroMantiModal: React.FC<{
   const [notes, setNotes] = useState('');
   const [veganYoghurt, setVeganYoghurt] = useState(false);
 
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
   const updateExtra = (extraId: string, change: number) => {
     setExtras(prev => {
       const current = prev[extraId] || 0;
